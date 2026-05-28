@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Women Safety Prediction</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles/model.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <h1>Women Safety Prediction</h1>
+    <form action="/predict" method="POST">
+
+      <label for="panic">Panic Button Activation</label>
+      <select name="panic" id="panic" required>
+        <option value="" disabled selected>Select an option</option>
+        <option value="Yes">Yes</option>
+        <option value="No">No</option>
+      </select>
+
+      <label for="incident">Incident Type</label>
+      <select name="incident" id="incident" required>
+        <option value="" disabled selected>Select an incident type</option>
+        <option value="Teasing">Teasing</option>
+        <option value="Assault">Assault</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="response_time">Response Time (minutes)</label>
+      <input type="number" id="response_time" name="response_time" required placeholder="e.g. 5" min="0">
+
+      <label for="contact">Emergency Contact Status</label>
+      <select name="contact" id="contact" required>
+        <option value="" disabled selected>Select contact status</option>
+        <option value="Notified with Confirmation">Notified with Confirmation</option>
+        <option value="Notified with Delay">Notified with Delay</option>
+        <option value="Not Notified">Not Notified</option>
+      </select>
+      
+      <label for="Response Outcome">Response Outcome</label>
+      <select name="Response Outcome" id="Response Outcome" required>
+        <option value="" disabled selected>Select output status</option>
+        <option value="Resolved">Resolved</option>
+        <option value="Unresolved">Unresolved</option>
+        <option value="In Progress">In Progress</option>
+      </select>
+
+
+      <label for="age">Age</label>
+      <input type="number" id="age" name="age" required placeholder="e.g. 28" min="1" max="120">
+
+      <label for="day">Day of Incident</label>
+      <select name="day" id="day" required>
+        <option value="" disabled selected>Select day</option>
+        <option value="Monday">Monday</option>
+        <option value="Tuesday">Tuesday</option>
+        <option value="Wednesday">Wednesday</option>
+        <option value="Thursday">Thursday</option>
+        <option value="Friday">Friday</option>
+        <option value="Saturday">Saturday</option>
+        <option value="Sunday">Sunday</option>
+      </select>
+
+      <label for="time">Time of Incident</label>
+      <select name="time" id="time" required>
+        <option value="" disabled selected>Select time slot</option>
+        <option value="Morning">Morning (5 AM - 12 PM)</option>
+        <option value="Afternoon">Afternoon (12 PM - 5 PM)</option>
+        <option value="Evening">Evening (5 PM - 9 PM)</option>
+        <option value="Night">Night (9 PM - 5 AM)</option>
+      </select>
+
+      <label for="device">Device Type</label>
+      <select name="device" id="device" required>
+        <option value="" disabled selected>Select device type</option>
+        <option value="Mobile">Mobile</option>
+        <option value="Smartwatch">Smartwatch</option>
+        <option value="Feature Phone">Feature Phone</option>
+        <option value="Wearable Tracker">Wearable Tracker</option>
+      </select>
+
+      <button type="submit">Predict Safety</button>
+    </form>
+
+    {% if prediction %}
+      <div class="result">
+        <h2>{{ prediction }}</h2>
+      </div>
+    {% endif %}
+  </div>
+</body>
+</html>
